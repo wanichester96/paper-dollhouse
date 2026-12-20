@@ -42,7 +42,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display
 .doll.raw{filter:none;mix-blend-mode:multiply}
 .doll.sit,.doll.eat{height:42%}
 .doll.sleep{height:auto;width:34%;transform:translate(-50%,-50%)}.doll.sleep img{width:100%;height:auto;animation:none}
-.doll.bath,.doll.loo{opacity:0;pointer-events:none}
+.doll.loo{opacity:0;pointer-events:none}
+.doll.bath{height:auto;width:30%;transform:translate(-50%,-50%)}.doll.bath img{width:100%;height:auto}
+.doll.sit img,.doll.eat img{scale:-1 1} /* sitting art faces right: remove this line to flip back */
 @keyframes bob{50%{transform:translateY(-1.2%) rotate(.8deg)}}
 .fx{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#d8f2f0aa 60%,#fff6);border:1px solid #fffa;animation:fl 3s ease-in-out infinite;animation-delay:var(--d)}
@@ -52,6 +54,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display
 .mist{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffffff5 0,#fffffff0 40%,#fff0 72%);filter:blur(3px);animation:mi 4s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes mi{50%{transform:translate(-45%,-53%) scale(1.07)}}
 .night{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 30% 62%,#2a3a8a22,#0a1038b8);opacity:0}.night.on{opacity:.55;animation:ni .9s both}@keyframes ni{from{opacity:0}}
+.thought{position:absolute;z-index:8;width:min(50%,440px);padding:14px 12px 14px;border-radius:36px;background:#fff;color:var(--ink);box-shadow:0 8px 0 #0002,0 16px 34px #0004}
+.thought.tl{left:29%;top:5%}.thought.tr{left:20%;top:5%}
+.thought .tg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.thought .x{position:absolute;top:-8px;right:-4px;width:34px;height:34px;min-height:0;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;box-shadow:0 3px 0 #0003}
+.opt{display:grid;justify-items:center;align-content:center;gap:2px;min-width:64px;min-height:44px;padding:6px 8px;border-radius:18px;border:2px solid #0000;background:#f6efe0;font:700 13px var(--sans);transition:.15s}
+.opt:hover{border-color:var(--acc)}.opt[aria-pressed=true]{background:var(--acc);color:#fff}
+.opt .e{font-size:clamp(24px,4vw,34px);line-height:1}.opt img{height:clamp(56px,11vw,96px);width:auto}
+.td{position:absolute;border-radius:50%;background:#fff;box-shadow:0 3px 0 #0002}
+.tl .td.a{left:7%;bottom:-17px;width:20px;height:20px}.tl .td.b{left:2%;bottom:-34px;width:12px;height:12px}
+.tr .td.a{right:7%;bottom:-17px;width:20px;height:20px}.tr .td.b{right:2%;bottom:-34px;width:12px;height:12px}
+.pop{animation:popin .3s cubic-bezier(.3,1.5,.5,1) both;transform-origin:15% 100%}@keyframes popin{from{opacity:0;transform:scale(.5)}}
 .stage>.bg.alt{opacity:0;transition:opacity .45s ease}.stage>.bg.alt.on{opacity:1}
 .glow{position:absolute;z-index:1;left:-2%;top:16%;width:36%;height:76%;pointer-events:none;background:radial-gradient(ellipse,#fff3b8cc,#fff3b800 70%);opacity:0;transition:opacity .45s}.glow.on{opacity:1}
 .zz{position:absolute;font:700 clamp(16px,3.4vw,34px) var(--hand);color:#fff;text-shadow:0 2px 8px #0008;animation:fl 2.2s infinite}
@@ -72,13 +85,18 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display
 @keyframes bkbg{0%{opacity:0}12%{opacity:1;background:#14201c}52%{background:#14201c}66%,84%{opacity:1;background:var(--paper)}100%{opacity:0;background:var(--paper)}}
 .bk{position:relative;width:min(88vw,880px);aspect-ratio:1.5/1;transform-style:preserve-3d;animation:bkcam 2s cubic-bezier(.55,0,.25,1) both}
 @keyframes bkcam{0%{transform:translateX(-25%) rotateX(20deg) scale(.6)}18%{transform:translateX(-25%) rotateX(16deg) scale(1)}42%{transform:translateX(0) rotateX(10deg) scale(1)}100%{transform:translateX(-135%) rotateX(0) scale(5.4)}}
+#book.z{animation:bkbg2 1.4s both}
+@keyframes bkbg2{0%{opacity:0}14%{opacity:1;background:#14201c}34%{background:#14201c}52%,80%{opacity:1;background:var(--paper)}100%{opacity:0;background:var(--paper)}}
+.z .bk{animation:bkcam2 1.4s cubic-bezier(.5,0,.2,1) both}
+@keyframes bkcam2{0%{transform:translateX(0) rotateX(10deg) scale(.95)}100%{transform:translateX(-135%) rotateX(0) scale(5.4)}}
+.z .cv{animation:none;transform:translateZ(1px) rotateY(-180deg)}
 .pgR{position:absolute;top:0;left:50%;width:50%;height:100%;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#d8c28f,var(--paper) 10%),repeating-linear-gradient(#0000 0 26px,#a9884d26 26px 27px);box-shadow:0 20px 50px #0008}
 .cv{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transform:translateZ(1px);animation:cvo 2s both}
 @keyframes cvo{0%,16%{transform:translateZ(1px) rotateY(0)}40%,100%{transform:translateZ(1px) rotateY(-180deg)}}
 .cf,.cb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .cf{border-radius:0 8px 8px 0;background:linear-gradient(135deg,#d97b66,#b85a49);display:grid;place-items:center;color:#fff8e8;font:900 clamp(14px,3.4vw,32px) var(--sans);letter-spacing:-.02em;box-shadow:inset 0 0 0 5px #ffffff30}
 .cb{transform:rotateY(180deg);border-radius:8px 0 0 8px;background:linear-gradient(270deg,#d8c28f,var(--paper) 10%),repeating-linear-gradient(#0000 0 26px,#a9884d26 26px 27px)}
-@media(max-width:560px){.cards{gap:8px}.card img{height:42svh}.top h2{font-size:17px}.doll{height:58%}.doll.sit,.doll.eat{height:44%}}
+@media(max-width:560px){.thought{width:68%;padding:10px 8px}.thought.tl{left:27%}.thought.tr{left:4%}.opt{min-width:52px;padding:4px 6px;font-size:11px}.opt img{height:52px}.cards{gap:8px}.card img{height:42svh}.top h2{font-size:17px}.doll{height:58%}.doll.sit,.doll.eat{height:44%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -92,20 +110,21 @@ const N=h=>"https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eq
 const EXT=I("49a548b2-214b-4d4f-8d8e-94142e235b75");
 // fits: [name, standing, sitting]   sleep: lying pose (pajamas)
 const CAST={
- L:{name:"Luna",tag:"the daydreamer",acc:"#d97b66",sleep:N("hf_20261220_162815_36d8d4fe-4c5f-43b4-ac99-6e2d5467315a"),fits:[["Pinafore dress",I("5ecf4892-d39a-43d6-9093-99be033fde28"),N("hf_20261220_162855_4e2c7ef7-7ada-448a-832e-8930c9402ad6")],["Cozy pajamas",I("11f29720-022c-4baf-bf4a-48f6bd22fbcf"),N("hf_20261220_162946_bb460807-7ae1-4f83-8085-dcf107b9f13f")],["Tee & jeans",I("adcbba16-2859-437d-bec8-a5d1e6b51c97"),N("hf_20261220_162815_b7832389-9ef4-4beb-8c2f-8bf8182b6132")]]},
- K:{name:"Kai",tag:"the night owl",acc:"#4f8a80",sleep:N("hf_20261220_163034_40e9cedb-8e08-40ea-8a18-3c25b0a45678"),fits:[["Tee & denim",I("b0ba7bae-0e38-4a3a-baff-e162147bf393"),N("hf_20261220_162856_9b38e754-b001-406e-a09c-8e2976960a62")],["Pajamas",I("6c264020-e788-437d-b969-470552703409"),N("hf_20261220_162947_6faf906b-f6f6-46ca-a3a6-c6c5a3e37339")],["Dressed up",I("f9c5bd32-acd0-4cb6-bc36-ea2497917323"),N("hf_20261220_163033_861088b2-9d86-439a-ace1-917dd2ad8060")]]}};
+ L:{name:"Luna",tag:"the daydreamer",acc:"#d97b66",sleep:N("hf_20261220_165043_9c1b1329-23ce-4240-b767-f5ba73301122"),bath:N("hf_20261220_165129_445e987a-32e5-4965-ae33-134d4a2ac8ba"),fits:[["Pinafore dress",I("5ecf4892-d39a-43d6-9093-99be033fde28"),N("hf_20261220_162855_4e2c7ef7-7ada-448a-832e-8930c9402ad6")],["Cozy pajamas",I("11f29720-022c-4baf-bf4a-48f6bd22fbcf"),N("hf_20261220_162946_bb460807-7ae1-4f83-8085-dcf107b9f13f")],["Tee & jeans",I("adcbba16-2859-437d-bec8-a5d1e6b51c97"),N("hf_20261220_162815_b7832389-9ef4-4beb-8c2f-8bf8182b6132")]]},
+ K:{name:"Kai",tag:"the night owl",acc:"#4f8a80",sleep:N("hf_20261220_165044_a6ffa88d-5575-4b0f-b95b-3089bc39d8ab"),bath:N("hf_20261220_165132_c20d110c-7e4a-4310-8d9e-b07a9e66ef37"),fits:[["Tee & denim",I("b0ba7bae-0e38-4a3a-baff-e162147bf393"),N("hf_20261220_162856_9b38e754-b001-406e-a09c-8e2976960a62")],["Pajamas",I("6c264020-e788-437d-b969-470552703409"),N("hf_20261220_162947_6faf906b-f6f6-46ca-a3a6-c6c5a3e37339")],["Dressed up",I("f9c5bd32-acd0-4cb6-bc36-ea2497917323"),N("hf_20261220_163033_861088b2-9d86-439a-ace1-917dd2ad8060")]]}};
 // zone: [id,label,x,y,w,h (% of stage), anchorX, anchorY, pose]   anchor = feet for sit, centre for sleep
 const ROOMS=[
- {n:"Living room",ic:"🛋️",img:I("4d4cbb13-b9f6-4785-a27b-d9651180e4c9"),t:"Big window, soft light, nowhere to be.",z:[["sofa","Sit on the sofa",6,44,44,34,28,80,"sit"],["tv","Change channel",70,36,18,26]]},
- {n:"Bathroom",ic:"🛁",img:I("0a3950e7-471d-4536-9c13-c5e811906295"),t:"Hot water, mint tiles, bubbles.",z:[["tub","Bubble bath",1,50,40,40,21,80,"bath"],["sink","Freshen up",52,46,18,40,61,92,"stand"],["loo","Need a minute",70,46,18,40,83,82,"loo"]]},
+ {n:"Living room",ic:"🛋️",img:I("4d4cbb13-b9f6-4785-a27b-d9651180e4c9"),tvs:[N("hf_20261220_164919_4bb7227d-cc09-4a13-ab11-632c328cf187"),N("hf_20261220_164918_b453c586-3c76-4520-bd0b-c154716bb6ef"),N("hf_20261220_165000_0b583e1e-eead-4761-98e2-534955bba168"),N("hf_20261220_165002_b7bb784a-7c54-4879-92dc-100cf1bcbfa8")],t:"Big window, soft light, nowhere to be.",z:[["sofa","Sit on the sofa",6,44,44,34,28,80,"sit"],["tv","Change channel",70,36,18,26]]},
+ {n:"Bathroom",ic:"🛁",img:I("0a3950e7-471d-4536-9c13-c5e811906295"),t:"Hot water, mint tiles, bubbles.",z:[["tub","Bubble bath",1,50,40,40,21,62,"bath"],["sink","Freshen up",52,46,18,40,61,92,"stand"],["loo","Need a minute",70,46,18,40,83,82,"loo"]]},
  {n:"Kitchen",ic:"🍳",img:I("0bc5a190-41c8-4cb8-82d0-0ebf9bc3d372"),open:N("hf_20261220_163123_c5433f4c-5667-44ed-929b-432a816e6321"),ok:"fridge",t:"Raid the fridge, then grab a seat.",z:[["fridge","Open the fridge",3,24,24,56],["table","Sit at the table",58,46,28,36,72,80,"sit"]]},
  {n:"Bedroom",ic:"🛏️",img:I("ef026ffc-54e0-488b-8133-7c4abe750e04"),open:N("hf_20261220_163129_d7eaf614-4f51-42a8-ab6c-5dc4d9136ba2"),ok:"closet",t:"Fairy lights, patchwork quilt, wardrobe full of options.",z:[["bed","Go to bed",10,48,42,42,31,60,"sleep"],["closet","Open the wardrobe",73,26,17,50]]}];
-const FOODS=[["🍗","Chicken"],["🍎","Apple"],["🍳","Omelette"],["🥧","Pie"],["🍰","Chocolate cake"]],CH=["Off","Cartoon","Action"];
+const FOODS=[["🍗","Chicken"],["🍎","Apple"],["🍳","Omelette"],["🥧","Pie"],["🍰","Chocolate cake"]],CH=["Off","Cartoon","Action","Princess","News"];
 const S={scr:"splash",who:null,fit:0,room:0,pos:[50,94],pose:"stand",food:null,tv:0,sheet:null,fb:"",tm:null,anim:null};
+ROOMS.flatMap(r=>[r.img,r.open,...(r.tvs||[])]).filter(Boolean).forEach(u=>{new Image().src=u});
 const app=$("#app"),book=$("#book"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 // ---- the new poses come with a white backdrop: cut it out in the browser (falls back to multiply-blend if the image host blocks pixel access)
-const NEW=new Set();Object.values(CAST).forEach(c=>{NEW.add(c.sleep);c.fits.forEach(f=>NEW.add(f[2]))});
+const NEW=new Set();Object.values(CAST).forEach(c=>{NEW.add(c.sleep);NEW.add(c.bath);c.fits.forEach(f=>NEW.add(f[2]))});
 const READY={},sp=u=>typeof READY[u]==="string"?READY[u]:u,raw=u=>NEW.has(u)&&typeof READY[u]!=="string";
 function cut(u){return new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";im.onerror=()=>res(null);im.onload=()=>{try{
  const k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
@@ -126,8 +145,10 @@ NEW.forEach(u=>cut(u).then(r=>{READY[u]=r||"x";if(r&&S.scr==="house"&&!dr)house(
 // ---- transition: a book opens, the camera dives into one page, the page becomes the next screen
 function turn(fn){
  if(RM){fn();return}
+ const first=!S.opened;S.opened=true; // the book opens only the very first time; after that we just dive into a page
+ book.className=first?"":"z";
  book.innerHTML='<div class="bk"><div class="pgR"></div><div class="cv"><div class="cf">Paper House</div><div class="cb"></div></div></div>';
- book.hidden=false;setTimeout(fn,1400);setTimeout(()=>book.hidden=true,2050)}
+ book.hidden=false;setTimeout(fn,first?1400:800);setTimeout(()=>book.hidden=true,first?2050:1450)}
 function show(){document.documentElement.style.setProperty("--acc",S.who?CAST[S.who].acc:"#d97b66");({splash,cast,house})[S.scr]()}
 function splash(){app.innerHTML=`<section class="screen hero" style="--bg:url(${EXT})"><div class="kick">after school · golden hour</div><h1>Paper House<em>a little place of your own</em></h1><p>Pick your person, move in, and make the cottage yours.</p><button class="btn" data-a="cast">Let’s go <span aria-hidden="true">→</span></button></section>`;$("[data-a]").focus({preventScroll:true})}
 function cast(){app.innerHTML=`<section class="screen cast" style="--bg:url(${EXT})"><div class="kick">step one</div><h1>Who’s moving in?</h1><p class="sub">Pick your main character.</p>
@@ -136,30 +157,30 @@ function cast(){app.innerHTML=`<section class="screen cast" style="--bg:url(${EX
 function label(z){return z[0]==="tv"?`TV: ${CH[S.tv]} →`:z[0]==="fridge"?(S.sheet==="fridge"?"Close fridge":z[1]):z[0]==="closet"?(S.sheet==="closet"?"Close wardrobe":z[1]):z[1]}
 function house(){
  const r=ROOMS[S.room],c=CAST[S.who],f=c.fits[S.fit],p=S.pose,[x,y]=S.pos,sh=S.sheet,dOpen=!!sh&&sh===r.ok,alt=r.open&&(dOpen||S.anim==="close");
- const img=p==="sleep"?c.sleep:(p==="sit"||p==="eat")?f[2]:f[1],rw=raw(img);
- const foam=[...Array(28)].map((_,i)=>{const col=i%7,row=(i/7)|0;return `<i class="foam" style="left:${6+col*5+(row%2)*2.5}%;top:${54+row*8+(col%2)*2.5}%;width:${11+(i%3)*1.5}%;--d:${(i%6)*.25}s"></i>`}).join("")+[...Array(6)].map((_,i)=>`<i class="bub" style="left:${8+i*6}%;top:${44+i*3%10}%;width:${10+i%3*5}px;height:${10+i%3*5}px;--d:${i*.3}s"></i>`).join("");
+ const img=p==="sleep"?c.sleep:p==="bath"?c.bath:(p==="sit"||p==="eat")?f[2]:f[1],rw=raw(img);
+ const foam=[...Array(9)].map((_,i)=>`<i class="foam" style="left:${7+i*3.9}%;top:${76+(i%2)*4}%;width:${8+(i%3)*1.5}%;--d:${(i%6)*.25}s"></i>`).join("")+[...Array(6)].map((_,i)=>`<i class="bub" style="left:${8+i*6}%;top:${44+i*3%10}%;width:${10+i%3*5}px;height:${10+i%3*5}px;--d:${i*.3}s"></i>`).join("");
  const mist=[...Array(10)].map((_,i)=>`<i class="mist" style="left:${72+i*7%18}%;top:${42+i*17%34}%;width:${18+i%3*4}%;--d:${i*.3}s"></i>`).join("");
  const fx=p==="bath"?foam:p==="loo"?mist:
   p==="sleep"?`<span class="zz" style="left:15%;top:46%">z</span><span class="zz" style="left:18%;top:38%;animation-delay:.4s">Z</span><span class="zz" style="left:22%;top:28%;animation-delay:.8s">Z</span>`:"";
  const act=r.z.map(z=>`<button class="chip" data-z="${z[0]}">${label(z)}</button>`).join("")+(["bath","loo","sleep","sit","eat"].includes(p)?`<button class="chip" data-a="up">Get up</button>`:"");
- const sheet=sh==="fridge"?FOODS.map(([e,n])=>`<button class="chip" data-food="${e} ${n}" aria-pressed="${S.food===e+" "+n}">${e} ${n}</button>`).join(""):sh==="closet"?c.fits.map((o,i)=>`<button class="chip" data-fit="${i}" aria-pressed="${S.fit===i}"><img src="${o[1]}" alt="">${o[0]}</button>`).join(""):"";
+ const sheet=sh==="fridge"?FOODS.map(([e,n])=>`<button class="opt" data-food="${e} ${n}" aria-pressed="${S.food===e+" "+n}"><span class="e">${e}</span>${n}</button>`).join(""):sh==="closet"?c.fits.map((o,i)=>`<button class="opt" data-fit="${i}" aria-pressed="${S.fit===i}"><img src="${o[1]}" alt="">${o[0]}</button>`).join(""):"";
+ const th=sh?`<div class="thought ${r.ok==="fridge"?"tl":"tr"}${S.anim==="open"?" pop":""}" role="group" aria-label="${sh==="fridge"?"Snack choices":"Outfit choices"}"><button class="x" data-z="${sh}" aria-label="Close">✕</button><div class="tg">${sheet}</div><i class="td a"></i><i class="td b"></i></div>`:"";
  app.innerHTML=`<section class="screen"><div class="top"><button class="pill" data-a="cast">← Cast</button><h2><small>Room ${S.room+1} of 4 · ${c.name}’s place</small>${r.n}</h2><span style="width:78px" aria-hidden="true"></span></div>
- <div class="wrap"><div class="stage" id="stage"><img class="bg" src="${r.img}" alt="Illustrated ${r.n.toLowerCase()}">
+ <div class="wrap"><div class="stage" id="stage"><img class="bg" src="${S.room===0&&S.tv?r.tvs[S.tv-1]:r.img}" alt="Illustrated ${r.n.toLowerCase()}">
  ${alt?`<img class="bg alt" src="${r.open}" alt="">`:""}${alt&&r.ok==="fridge"?'<div class="glow"></div>':""}
- ${S.room===0?`<div class="tv c${S.tv}"></div>`:""}
  ${r.z.map(z=>`<button class="hot${p==="stand"&&!sh?" go":""}" style="--x:${z[2]}%;--y:${z[3]}%;--w:${z[4]}%;--h:${z[5]}%" data-z="${z[0]}" aria-label="${label(z)}" title="${label(z)}"></button>`).join("")}
  ${S.room===2&&S.food?`<span class="food" style="left:72%;top:60%">${S.food.split(" ")[0]}</span>`:""}
  <button class="doll ${p}${rw?" raw":""}" id="doll" style="left:${x}%;top:${y}%" aria-label="${c.name}. Drag to move, or tap a spot in the room."><img src="${sp(img)}" alt="" draggable="false"></button>
- <div class="night${p==="sleep"?" on":""}"></div><div class="fx" aria-hidden="true">${fx}</div></div>
+ <div class="night${p==="sleep"?" on":""}"></div>${th}<div class="fx" aria-hidden="true">${fx}</div></div>
  <div class="hud"><nav class="rooms" aria-label="Rooms">${ROOMS.map((o,i)=>`<button class="rm" data-room="${i}" ${i===S.room?'aria-current="page"':""}>${o.ic} ${o.n}</button>`).join("")}</nav>
  <p class="say" role="status">${S.fb||`${r.t} ${c.name} is in ${f[0].toLowerCase()}.`}</p>
- <div class="acts">${act}</div>${sh?`<div class="sheet">${sheet}</div>`:""}</div></div></section>`;
+ <div class="acts">${act}</div></div></div></section>`;
  if(alt){const a=$(".bg.alt"),g=$(".glow"),on=v=>{a.classList[v?"add":"remove"]("on");g&&g.classList[v?"add":"remove"]("on")},nf=fn=>requestAnimationFrame(()=>requestAnimationFrame(fn));
   if(S.anim==="open")nf(()=>on(1));else if(S.anim==="close"){on(1);nf(()=>on(0))}else on(1)}
  S.anim=null}
-const SAY={sofa:"Sinking into the sofa. Perfect.",tub:"Bubble bath. Buried in foam. Do not disturb.",sink:"Fresh face, fresh start.",loo:"A little privacy, please! *mist everywhere*",bed:"Tucked in. Sweet dreams…",table:"Pulled up a chair."};
+const SAY={sofa:"Sinking into the sofa. Perfect.",tub:"Bubble bath, hair in a towel. Do not disturb.",sink:"Fresh face, fresh start.",loo:"A little privacy, please! *mist everywhere*",bed:"Tucked in. Sweet dreams…",table:"Pulled up a chair."};
 function target(id){const r=ROOMS[S.room],z=r.z.find(q=>q[0]===id);clearTimeout(S.tm);
- if(id==="tv"){S.tv=(S.tv+1)%3;S.fb=S.tv?`Now showing: ${CH[S.tv]}.`:"TV off. Back to the quiet."}
+ if(id==="tv"){S.tv=(S.tv+1)%5;S.fb=S.tv?`Now showing: ${CH[S.tv]}.`:"TV off. Back to the quiet."}
  else if(id===r.ok){const was=S.sheet===id;S.anim=was?"close":"open";S.sheet=was?null:id;S.fb=S.sheet==="fridge"?"Fridge is open. Pick a snack for the table.":S.sheet==="closet"?"Wardrobe is open. What’s the look today?":was&&id==="fridge"?"Fridge closed.":"Wardrobe closed."}
  else{if(S.sheet)S.anim="close";S.pose=z[8];S.pos=[z[6],z[7]];S.sheet=null;S.fb=SAY[id];
   if(id==="bed")S.fb="Changed into pajamas and tucked in. Sweet dreams…";
