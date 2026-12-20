@@ -37,17 +37,23 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display
 .hot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);min-height:44px;min-width:44px;border-radius:14px;z-index:2}
 .hot:hover,.hot:focus-visible{background:#fff3;outline:2px dashed #fff;outline-offset:-3px}
 .hot.go{animation:pulse 1.8s infinite}@keyframes pulse{50%{background:#ffffff30}}
-.doll{position:absolute;z-index:4;height:56%;transform:translate(-50%,-100%);padding:0;min-height:0;cursor:grab;touch-action:none;transition:left .55s cubic-bezier(.3,.8,.3,1),top .55s cubic-bezier(.3,.8,.3,1);filter:drop-shadow(0 6px 5px #0005)}
+.doll{position:absolute;z-index:4;height:56%;transform:translate(-50%,-100%);padding:0;min-height:0;cursor:grab;touch-action:none;transition:left .55s cubic-bezier(.3,.8,.3,1),top .55s cubic-bezier(.3,.8,.3,1),opacity .3s;filter:drop-shadow(0 6px 5px #0005)}
 .doll img{height:100%;width:auto;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%;pointer-events:none}.doll.drag{transition:none;cursor:grabbing;z-index:9}.doll.drag img{animation:none;transform:scale(1.04)}
-.doll.sit{transform:translate(-50%,-56%)}.doll.sit img,.doll.eat img{-webkit-mask-image:linear-gradient(#000 56%,#0000 68%);mask-image:linear-gradient(#000 56%,#0000 68%)}.doll.eat{transform:translate(-50%,-56%)}
-.doll.bath{height:50%;transform:translate(-50%,-52%)}.doll.bath img{-webkit-mask-image:linear-gradient(#000 44%,#0000 54%);mask-image:linear-gradient(#000 44%,#0000 54%)}
-.doll.loo{height:50%;transform:translate(-50%,-56%)}.doll.loo img{-webkit-mask-image:linear-gradient(#000 56%,#0000 66%);mask-image:linear-gradient(#000 56%,#0000 66%)}
-.doll.sleep{height:50%;transform:translate(-50%,-50%) rotate(-90deg)}.doll.sleep img{animation:none;-webkit-mask-image:linear-gradient(#000 36%,#0000 46%);mask-image:linear-gradient(#000 36%,#0000 46%)}
+.doll.raw{filter:none;mix-blend-mode:multiply}
+.doll.sit,.doll.eat{height:42%}
+.doll.sleep{height:auto;width:34%;transform:translate(-50%,-50%)}.doll.sleep img{width:100%;height:auto;animation:none}
+.doll.bath,.doll.loo{opacity:0;pointer-events:none}
 @keyframes bob{50%{transform:translateY(-1.2%) rotate(.8deg)}}
 .fx{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#d8f2f0aa 60%,#fff6);border:1px solid #fffa;animation:fl 3s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes fl{50%{transform:translateY(-14px);opacity:.7}}
-.puff{position:absolute;width:11%;aspect-ratio:1;border-radius:50%;background:#fffffff0;box-shadow:0 0 18px #fff;animation:fl 2.4s ease-in-out infinite}
+.foam{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 28%,#fff 0 9%,#f3fcfb 28%,#cdeeec 70%,#a8dcdb);box-shadow:inset -6px -8px 14px #7fc4c455,0 2px 6px #0003;border:2px solid #fff;animation:fb 3.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes fb{50%{transform:translate(-50%,-54%) scale(1.04)}}
+.mist{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffffff5 0,#fffffff0 40%,#fff0 72%);filter:blur(3px);animation:mi 4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes mi{50%{transform:translate(-45%,-53%) scale(1.07)}}
+.night{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 30% 62%,#2a3a8a22,#0a1038b8);opacity:0}.night.on{opacity:.55;animation:ni .9s both}@keyframes ni{from{opacity:0}}
+.stage>.bg.alt{opacity:0;transition:opacity .45s ease}.stage>.bg.alt.on{opacity:1}
+.glow{position:absolute;z-index:1;left:-2%;top:16%;width:36%;height:76%;pointer-events:none;background:radial-gradient(ellipse,#fff3b8cc,#fff3b800 70%);opacity:0;transition:opacity .45s}.glow.on{opacity:1}
 .zz{position:absolute;font:700 clamp(16px,3.4vw,34px) var(--hand);color:#fff;text-shadow:0 2px 8px #0008;animation:fl 2.2s infinite}
 .food{position:absolute;z-index:3;font-size:clamp(20px,4.4vw,46px);transform:translate(-50%,-70%);filter:drop-shadow(0 3px 2px #0005)}
 .tv{position:absolute;left:73.6%;top:40.5%;width:8.2%;height:16.4%;z-index:1;border-radius:6px;overflow:hidden;pointer-events:none}
@@ -62,13 +68,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display
 .chip:hover{border-color:var(--acc)}.chip[aria-pressed=true]{background:var(--acc);color:#fff}
 .sheet{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:18px;background:#fff8e81f;border:1px dashed #fff8e855}
 .sheet .chip{display:flex;align-items:center;gap:8px}.sheet img{height:44px;width:auto;margin:-4px 0}
-#book{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#14201ccc;perspective:1900px;animation:bk 1.15s both}
-@keyframes bk{0%{opacity:0}18%,78%{opacity:1}100%{opacity:0}}
-.bk{position:relative;width:min(90vw,980px);aspect-ratio:3/2;transform-style:preserve-3d;transform:rotateX(14deg)}
-.pg{position:absolute;inset:0;border-radius:12px;box-shadow:0 30px 80px #000a;background:linear-gradient(90deg,#e8d6ac,var(--paper) 7%,var(--paper) 48%,#d9c391 50%,var(--paper) 52%,var(--paper) 93%,#e8d6ac),repeating-linear-gradient(#0000 0 30px,#a9884d22 30px 31px)}
-.lf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;border-radius:0 12px 12px 0;background:linear-gradient(90deg,#d8c28f,var(--paper) 14%),repeating-linear-gradient(#0000 0 30px,#a9884d26 30px 31px);box-shadow:0 0 14px #0003;animation:fp .75s cubic-bezier(.5,.1,.3,1) both;animation-delay:calc(var(--i)*.12s)}
-@keyframes fp{to{transform:rotateY(-178deg)}}
-@media(max-width:560px){.cards{gap:8px}.card img{height:42svh}.top h2{font-size:17px}.doll{height:58%}}
+#book{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#14201c;perspective:1600px;overflow:hidden;animation:bkbg 2s both}
+@keyframes bkbg{0%{opacity:0}12%{opacity:1;background:#14201c}52%{background:#14201c}66%,84%{opacity:1;background:var(--paper)}100%{opacity:0;background:var(--paper)}}
+.bk{position:relative;width:min(88vw,880px);aspect-ratio:1.5/1;transform-style:preserve-3d;animation:bkcam 2s cubic-bezier(.55,0,.25,1) both}
+@keyframes bkcam{0%{transform:translateX(-25%) rotateX(20deg) scale(.6)}18%{transform:translateX(-25%) rotateX(16deg) scale(1)}42%{transform:translateX(0) rotateX(10deg) scale(1)}100%{transform:translateX(-135%) rotateX(0) scale(5.4)}}
+.pgR{position:absolute;top:0;left:50%;width:50%;height:100%;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#d8c28f,var(--paper) 10%),repeating-linear-gradient(#0000 0 26px,#a9884d26 26px 27px);box-shadow:0 20px 50px #0008}
+.cv{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transform:translateZ(1px);animation:cvo 2s both}
+@keyframes cvo{0%,16%{transform:translateZ(1px) rotateY(0)}40%,100%{transform:translateZ(1px) rotateY(-180deg)}}
+.cf,.cb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf{border-radius:0 8px 8px 0;background:linear-gradient(135deg,#d97b66,#b85a49);display:grid;place-items:center;color:#fff8e8;font:900 clamp(14px,3.4vw,32px) var(--sans);letter-spacing:-.02em;box-shadow:inset 0 0 0 5px #ffffff30}
+.cb{transform:rotateY(180deg);border-radius:8px 0 0 8px;background:linear-gradient(270deg,#d8c28f,var(--paper) 10%),repeating-linear-gradient(#0000 0 26px,#a9884d26 26px 27px)}
+@media(max-width:560px){.cards{gap:8px}.card img{height:42svh}.top h2{font-size:17px}.doll{height:58%}.doll.sit,.doll.eat{height:44%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -78,23 +88,46 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display
 <script>
 (()=>{
 const U="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/",I=id=>U+id+".webp",$=q=>document.querySelector(q);
+const N=h=>"https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/"+h+".png"; // new poses + open-door rooms
 const EXT=I("49a548b2-214b-4d4f-8d8e-94142e235b75");
+// fits: [name, standing, sitting]   sleep: lying pose (pajamas)
 const CAST={
- L:{name:"Luna",tag:"the daydreamer",acc:"#d97b66",fits:[["Pinafore dress",I("5ecf4892-d39a-43d6-9093-99be033fde28")],["Cozy pajamas",I("11f29720-022c-4baf-bf4a-48f6bd22fbcf")],["Tee & jeans",I("adcbba16-2859-437d-bec8-a5d1e6b51c97")]]},
- K:{name:"Kai",tag:"the night owl",acc:"#4f8a80",fits:[["Tee & denim",I("b0ba7bae-0e38-4a3a-baff-e162147bf393")],["Pajamas",I("6c264020-e788-437d-b969-470552703409")],["Dressed up",I("f9c5bd32-acd0-4cb6-bc36-ea2497917323")]]}};
-// zone: [id,label,x,y,w,h (% of stage), anchorX, anchorY, pose]
+ L:{name:"Luna",tag:"the daydreamer",acc:"#d97b66",sleep:N("hf_20261220_162815_36d8d4fe-4c5f-43b4-ac99-6e2d5467315a"),fits:[["Pinafore dress",I("5ecf4892-d39a-43d6-9093-99be033fde28"),N("hf_20261220_162855_4e2c7ef7-7ada-448a-832e-8930c9402ad6")],["Cozy pajamas",I("11f29720-022c-4baf-bf4a-48f6bd22fbcf"),N("hf_20261220_162946_bb460807-7ae1-4f83-8085-dcf107b9f13f")],["Tee & jeans",I("adcbba16-2859-437d-bec8-a5d1e6b51c97"),N("hf_20261220_162815_b7832389-9ef4-4beb-8c2f-8bf8182b6132")]]},
+ K:{name:"Kai",tag:"the night owl",acc:"#4f8a80",sleep:N("hf_20261220_163034_40e9cedb-8e08-40ea-8a18-3c25b0a45678"),fits:[["Tee & denim",I("b0ba7bae-0e38-4a3a-baff-e162147bf393"),N("hf_20261220_162856_9b38e754-b001-406e-a09c-8e2976960a62")],["Pajamas",I("6c264020-e788-437d-b969-470552703409"),N("hf_20261220_162947_6faf906b-f6f6-46ca-a3a6-c6c5a3e37339")],["Dressed up",I("f9c5bd32-acd0-4cb6-bc36-ea2497917323"),N("hf_20261220_163033_861088b2-9d86-439a-ace1-917dd2ad8060")]]}};
+// zone: [id,label,x,y,w,h (% of stage), anchorX, anchorY, pose]   anchor = feet for sit, centre for sleep
 const ROOMS=[
- {n:"Living room",ic:"🛋️",img:I("4d4cbb13-b9f6-4785-a27b-d9651180e4c9"),t:"Big window, soft light, nowhere to be.",z:[["sofa","Sit on the sofa",6,44,44,34,28,76,"sit"],["tv","Change channel",70,36,18,26]]},
+ {n:"Living room",ic:"🛋️",img:I("4d4cbb13-b9f6-4785-a27b-d9651180e4c9"),t:"Big window, soft light, nowhere to be.",z:[["sofa","Sit on the sofa",6,44,44,34,28,80,"sit"],["tv","Change channel",70,36,18,26]]},
  {n:"Bathroom",ic:"🛁",img:I("0a3950e7-471d-4536-9c13-c5e811906295"),t:"Hot water, mint tiles, bubbles.",z:[["tub","Bubble bath",1,50,40,40,21,80,"bath"],["sink","Freshen up",52,46,18,40,61,92,"stand"],["loo","Need a minute",70,46,18,40,83,82,"loo"]]},
- {n:"Kitchen",ic:"🍳",img:I("0bc5a190-41c8-4cb8-82d0-0ebf9bc3d372"),t:"Raid the fridge, then grab a seat.",z:[["fridge","Open the fridge",3,24,24,56],["table","Sit at the table",58,46,28,36,72,74,"sit"]]},
- {n:"Bedroom",ic:"🛏️",img:I("ef026ffc-54e0-488b-8133-7c4abe750e04"),t:"Fairy lights, patchwork quilt, wardrobe full of options.",z:[["bed","Go to bed",10,48,42,42,31,78,"sleep"],["closet","Open the wardrobe",73,26,17,50]]}];
+ {n:"Kitchen",ic:"🍳",img:I("0bc5a190-41c8-4cb8-82d0-0ebf9bc3d372"),open:N("hf_20261220_163123_c5433f4c-5667-44ed-929b-432a816e6321"),ok:"fridge",t:"Raid the fridge, then grab a seat.",z:[["fridge","Open the fridge",3,24,24,56],["table","Sit at the table",58,46,28,36,72,80,"sit"]]},
+ {n:"Bedroom",ic:"🛏️",img:I("ef026ffc-54e0-488b-8133-7c4abe750e04"),open:N("hf_20261220_163129_d7eaf614-4f51-42a8-ab6c-5dc4d9136ba2"),ok:"closet",t:"Fairy lights, patchwork quilt, wardrobe full of options.",z:[["bed","Go to bed",10,48,42,42,31,60,"sleep"],["closet","Open the wardrobe",73,26,17,50]]}];
 const FOODS=[["🍗","Chicken"],["🍎","Apple"],["🍳","Omelette"],["🥧","Pie"],["🍰","Chocolate cake"]],CH=["Off","Cartoon","Action"];
-const S={scr:"splash",who:null,fit:0,room:0,pos:[50,94],pose:"stand",food:null,tv:0,sheet:null,fb:"",tm:null};
+const S={scr:"splash",who:null,fit:0,room:0,pos:[50,94],pose:"stand",food:null,tv:0,sheet:null,fb:"",tm:null,anim:null};
 const app=$("#app"),book=$("#book"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function turn(fn){ // the book is only a transition
+
+// ---- the new poses come with a white backdrop: cut it out in the browser (falls back to multiply-blend if the image host blocks pixel access)
+const NEW=new Set();Object.values(CAST).forEach(c=>{NEW.add(c.sleep);c.fits.forEach(f=>NEW.add(f[2]))});
+const READY={},sp=u=>typeof READY[u]==="string"?READY[u]:u,raw=u=>NEW.has(u)&&typeof READY[u]!=="string";
+function cut(u){return new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";im.onerror=()=>res(null);im.onload=()=>{try{
+ const k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+ const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);
+ const d=x.getImageData(0,0,w,h),p=d.data,seen=new Uint8Array(w*h),st=[];
+ const push=i=>{if(!seen[i]&&p[i*4]>232&&p[i*4+1]>232&&p[i*4+2]>232){seen[i]=1;st.push(i)}};
+ for(let X=0;X<w;X++){push(X);push((h-1)*w+X)}for(let Y=0;Y<h;Y++){push(Y*w);push(Y*w+w-1)}
+ while(st.length){const i=st.pop(),X=i%w;if(X>0)push(i-1);if(X<w-1)push(i+1);if(i>=w)push(i-w);if(i<w*(h-1))push(i+w)}
+ let x0=w,y0=h,x1=-1,y1=-1;
+ for(let i=0;i<w*h;i++){const X=i%w,Y=(i/w)|0;if(seen[i]){p[i*4+3]=0;continue}
+  if((X>0&&seen[i-1])||(X<w-1&&seen[i+1])||(Y>0&&seen[i-w])||(Y<h-1&&seen[i+w])){if((p[i*4]+p[i*4+1]+p[i*4+2])/3>205)p[i*4+3]=120}
+  if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}
+ if(x1<x0)return res(null);x.putImageData(d,0,0);
+ const cw=x1-x0+1,ch=y1-y0+1,o=document.createElement("canvas");o.width=cw;o.height=ch;o.getContext("2d").drawImage(c,x0,y0,cw,ch,0,0,cw,ch);res(o.toDataURL("image/png"))
+ }catch(e){res(null)}};im.src=u})}
+NEW.forEach(u=>cut(u).then(r=>{READY[u]=r||"x";if(r&&S.scr==="house"&&!dr)house()}));
+
+// ---- transition: a book opens, the camera dives into one page, the page becomes the next screen
+function turn(fn){
  if(RM){fn();return}
- book.innerHTML='<div class="bk"><div class="pg"></div>'+[0,1,2,3].map(i=>`<div class="lf" style="--i:${i}"></div>`).join("")+"</div>";
- book.hidden=false;setTimeout(fn,600);setTimeout(()=>book.hidden=true,1170)}
+ book.innerHTML='<div class="bk"><div class="pgR"></div><div class="cv"><div class="cf">Paper House</div><div class="cb"></div></div></div>';
+ book.hidden=false;setTimeout(fn,1400);setTimeout(()=>book.hidden=true,2050)}
 function show(){document.documentElement.style.setProperty("--acc",S.who?CAST[S.who].acc:"#d97b66");({splash,cast,house})[S.scr]()}
 function splash(){app.innerHTML=`<section class="screen hero" style="--bg:url(${EXT})"><div class="kick">after school · golden hour</div><h1>Paper House<em>a little place of your own</em></h1><p>Pick your person, move in, and make the cottage yours.</p><button class="btn" data-a="cast">Let’s go <span aria-hidden="true">→</span></button></section>`;$("[data-a]").focus({preventScroll:true})}
 function cast(){app.innerHTML=`<section class="screen cast" style="--bg:url(${EXT})"><div class="kick">step one</div><h1>Who’s moving in?</h1><p class="sub">Pick your main character.</p>
@@ -102,43 +135,51 @@ function cast(){app.innerHTML=`<section class="screen cast" style="--bg:url(${EX
 <button class="btn" data-a="enter" ${S.who?"":"disabled"}>${S.who?`Enter with ${CAST[S.who].name}`:"Choose someone"} <span aria-hidden="true">→</span></button></section>`}
 function label(z){return z[0]==="tv"?`TV: ${CH[S.tv]} →`:z[0]==="fridge"?(S.sheet==="fridge"?"Close fridge":z[1]):z[0]==="closet"?(S.sheet==="closet"?"Close wardrobe":z[1]):z[1]}
 function house(){
- const r=ROOMS[S.room],c=CAST[S.who],f=c.fits[S.fit],p=S.pose,[x,y]=S.pos,sh=S.sheet;
- const fx=p==="bath"?[...Array(14)].map((_,i)=>`<i class="bub" style="left:${4+i*2.6%34}%;top:${58+i*7%20}%;width:${14+i%4*6}px;height:${14+i%4*6}px;--d:${i*.2}s"></i>`).join(""):
-  p==="loo"?[[78,58],[84,64],[80,72],[88,70]].map(([l,t])=>`<i class="puff" style="left:${l}%;top:${t}%"></i>`).join(""):
+ const r=ROOMS[S.room],c=CAST[S.who],f=c.fits[S.fit],p=S.pose,[x,y]=S.pos,sh=S.sheet,dOpen=!!sh&&sh===r.ok,alt=r.open&&(dOpen||S.anim==="close");
+ const img=p==="sleep"?c.sleep:(p==="sit"||p==="eat")?f[2]:f[1],rw=raw(img);
+ const foam=[...Array(28)].map((_,i)=>{const col=i%7,row=(i/7)|0;return `<i class="foam" style="left:${6+col*5+(row%2)*2.5}%;top:${54+row*8+(col%2)*2.5}%;width:${11+(i%3)*1.5}%;--d:${(i%6)*.25}s"></i>`}).join("")+[...Array(6)].map((_,i)=>`<i class="bub" style="left:${8+i*6}%;top:${44+i*3%10}%;width:${10+i%3*5}px;height:${10+i%3*5}px;--d:${i*.3}s"></i>`).join("");
+ const mist=[...Array(10)].map((_,i)=>`<i class="mist" style="left:${72+i*7%18}%;top:${42+i*17%34}%;width:${18+i%3*4}%;--d:${i*.3}s"></i>`).join("");
+ const fx=p==="bath"?foam:p==="loo"?mist:
   p==="sleep"?`<span class="zz" style="left:15%;top:46%">z</span><span class="zz" style="left:18%;top:38%;animation-delay:.4s">Z</span><span class="zz" style="left:22%;top:28%;animation-delay:.8s">Z</span>`:"";
- const act=r.z.map(z=>`<button class="chip" data-z="${z[0]}">${label(z)}</button>`).join("");
+ const act=r.z.map(z=>`<button class="chip" data-z="${z[0]}">${label(z)}</button>`).join("")+(["bath","loo","sleep","sit","eat"].includes(p)?`<button class="chip" data-a="up">Get up</button>`:"");
  const sheet=sh==="fridge"?FOODS.map(([e,n])=>`<button class="chip" data-food="${e} ${n}" aria-pressed="${S.food===e+" "+n}">${e} ${n}</button>`).join(""):sh==="closet"?c.fits.map((o,i)=>`<button class="chip" data-fit="${i}" aria-pressed="${S.fit===i}"><img src="${o[1]}" alt="">${o[0]}</button>`).join(""):"";
  app.innerHTML=`<section class="screen"><div class="top"><button class="pill" data-a="cast">← Cast</button><h2><small>Room ${S.room+1} of 4 · ${c.name}’s place</small>${r.n}</h2><span style="width:78px" aria-hidden="true"></span></div>
  <div class="wrap"><div class="stage" id="stage"><img class="bg" src="${r.img}" alt="Illustrated ${r.n.toLowerCase()}">
+ ${alt?`<img class="bg alt" src="${r.open}" alt="">`:""}${alt&&r.ok==="fridge"?'<div class="glow"></div>':""}
  ${S.room===0?`<div class="tv c${S.tv}"></div>`:""}
  ${r.z.map(z=>`<button class="hot${p==="stand"&&!sh?" go":""}" style="--x:${z[2]}%;--y:${z[3]}%;--w:${z[4]}%;--h:${z[5]}%" data-z="${z[0]}" aria-label="${label(z)}" title="${label(z)}"></button>`).join("")}
  ${S.room===2&&S.food?`<span class="food" style="left:72%;top:60%">${S.food.split(" ")[0]}</span>`:""}
- <button class="doll ${p}" id="doll" style="left:${x}%;top:${y}%" aria-label="${c.name}. Drag to move, or tap a spot in the room."><img src="${f[1]}" alt="" draggable="false"></button>
- <div class="fx" aria-hidden="true">${fx}</div></div>
+ <button class="doll ${p}${rw?" raw":""}" id="doll" style="left:${x}%;top:${y}%" aria-label="${c.name}. Drag to move, or tap a spot in the room."><img src="${sp(img)}" alt="" draggable="false"></button>
+ <div class="night${p==="sleep"?" on":""}"></div><div class="fx" aria-hidden="true">${fx}</div></div>
  <div class="hud"><nav class="rooms" aria-label="Rooms">${ROOMS.map((o,i)=>`<button class="rm" data-room="${i}" ${i===S.room?'aria-current="page"':""}>${o.ic} ${o.n}</button>`).join("")}</nav>
  <p class="say" role="status">${S.fb||`${r.t} ${c.name} is in ${f[0].toLowerCase()}.`}</p>
- <div class="acts">${act}</div>${sh?`<div class="sheet">${sheet}</div>`:""}</div></div></section>`}
-const SAY={sofa:"Sinking into the sofa. Perfect.",tub:"Bubble bath. Do not disturb.",sink:"Fresh face, fresh start.",loo:"A little privacy, please!",bed:"Tucked in. Sweet dreams…",table:"Pulled up a chair."};
-function target(id){const z=ROOMS[S.room].z.find(q=>q[0]===id);clearTimeout(S.tm);
+ <div class="acts">${act}</div>${sh?`<div class="sheet">${sheet}</div>`:""}</div></div></section>`;
+ if(alt){const a=$(".bg.alt"),g=$(".glow"),on=v=>{a.classList[v?"add":"remove"]("on");g&&g.classList[v?"add":"remove"]("on")},nf=fn=>requestAnimationFrame(()=>requestAnimationFrame(fn));
+  if(S.anim==="open")nf(()=>on(1));else if(S.anim==="close"){on(1);nf(()=>on(0))}else on(1)}
+ S.anim=null}
+const SAY={sofa:"Sinking into the sofa. Perfect.",tub:"Bubble bath. Buried in foam. Do not disturb.",sink:"Fresh face, fresh start.",loo:"A little privacy, please! *mist everywhere*",bed:"Tucked in. Sweet dreams…",table:"Pulled up a chair."};
+function target(id){const r=ROOMS[S.room],z=r.z.find(q=>q[0]===id);clearTimeout(S.tm);
  if(id==="tv"){S.tv=(S.tv+1)%3;S.fb=S.tv?`Now showing: ${CH[S.tv]}.`:"TV off. Back to the quiet."}
- else if(id==="fridge"||id==="closet"){S.sheet=S.sheet===id?null:id;S.fb=S.sheet==="fridge"?"Pick a snack for the table.":S.sheet==="closet"?"What’s the look today?":"Closed."}
- else{S.pose=z[8];S.pos=[z[6],z[7]];S.sheet=null;S.fb=SAY[id];
+ else if(id===r.ok){const was=S.sheet===id;S.anim=was?"close":"open";S.sheet=was?null:id;S.fb=S.sheet==="fridge"?"Fridge is open. Pick a snack for the table.":S.sheet==="closet"?"Wardrobe is open. What’s the look today?":was&&id==="fridge"?"Fridge closed.":"Wardrobe closed."}
+ else{if(S.sheet)S.anim="close";S.pose=z[8];S.pos=[z[6],z[7]];S.sheet=null;S.fb=SAY[id];
+  if(id==="bed")S.fb="Changed into pajamas and tucked in. Sweet dreams…";
   if(id==="table"&&S.food){S.pose="eat";S.fb=`Mmm. ${S.food.split(" ").slice(1).join(" ")} hits different.`;S.tm=setTimeout(()=>{S.food=null;S.pose="sit";S.fb="All gone. Plate’s empty.";house()},2200)}}
  house()}
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
  if(d.a==="cast")turn(()=>{S.scr="cast";S.sheet=null;show()});
  else if(d.a==="enter")turn(()=>{S.scr="house";S.room=0;S.pose="stand";S.pos=[50,94];S.fb="";show()});
+ else if(d.a==="up"){clearTimeout(S.tm);Object.assign(S,{pose:"stand",pos:[50,92],fb:"Up and about again."});house()}
  else if(d.who){S.who=d.who;S.fit=0;show();$(`[data-who=${d.who}]`).focus({preventScroll:true})}
- else if(d.room!==undefined){const n=+d.room;if(n!==S.room)turn(()=>{clearTimeout(S.tm);Object.assign(S,{room:n,pose:"stand",pos:[50,94],sheet:null,fb:""});show()})}
+ else if(d.room!==undefined){const n=+d.room;if(n!==S.room)turn(()=>{clearTimeout(S.tm);Object.assign(S,{room:n,pose:"stand",pos:[50,94],sheet:null,anim:null,fb:""});show()})}
  else if(d.z)target(d.z);
- else if(d.food){S.food=d.food;S.sheet=null;S.fb=`${d.food} is on the table. Go sit down to eat.`;if(S.pose==="sit")target("table");else house()}
+ else if(d.food){S.food=d.food;S.sheet=null;S.anim="close";S.fb=`${d.food} is on the table. Go sit down to eat.`;if(S.pose==="sit")target("table");else house()}
  else if(d.fit!==undefined){S.fit=+d.fit;S.fb=`New fit: ${CAST[S.who].fits[S.fit][0]}.`;house()}});
 // drag the character anywhere on the stage; dropping on a spot uses it
 let dr=null;const cl=(n,a,b)=>Math.max(a,Math.min(b,n));
 app.addEventListener("pointerdown",e=>{const d=e.target.closest("#doll");if(!d||e.button)return;dr={d,st:$("#stage").getBoundingClientRect(),id:e.pointerId,x:e.clientX,y:e.clientY};d.setPointerCapture(e.pointerId)});
 app.addEventListener("pointermove",e=>{if(!dr||dr.id!==e.pointerId)return;if(!dr.p&&Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<8)return;
  const px=(e.clientX-dr.st.left)/dr.st.width*100,py=(e.clientY-dr.st.top)/dr.st.height*100;
- dr.d.classList.remove("sit","bath","loo","sleep","eat");dr.d.classList.add("drag");dr.p=[cl(px,6,94),cl(py+18,62,98)];dr.d.style.left=dr.p[0]+"%";dr.d.style.top=dr.p[1]+"%"});
+ if(!dr.p){dr.d.querySelector("img").src=CAST[S.who].fits[S.fit][1]}dr.d.classList.remove("sit","bath","loo","sleep","eat","raw");dr.d.classList.add("drag");dr.p=[cl(px,6,94),cl(py+18,62,98)];dr.d.style.left=dr.p[0]+"%";dr.d.style.top=dr.p[1]+"%"});
 function up(e){if(!dr||dr.id!==e.pointerId)return;const a=dr;dr=null;if(!a.p)return;const px=(e.clientX-a.st.left)/a.st.width*100,py=(e.clientY-a.st.top)/a.st.height*100;
  const z=ROOMS[S.room].z.find(q=>q[8]&&px>=q[2]&&px<=q[2]+q[4]&&py>=q[3]&&py<=q[3]+q[5]);clearTimeout(S.tm);
  if(z)return target(z[0]);Object.assign(S,{pose:"stand",pos:a.p,fb:"Hanging out right here."});house()}
