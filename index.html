@@ -6,10 +6,17 @@
 <meta name="theme-color" content="#1f2d28">
 <title>Paper House</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2a3a33;--cream:#f8eed7;--paper:#fff8e8;--acc:#d97b66;--night:#1f2d28;--sans:"Zen Maru Gothic",system-ui,sans-serif;--hand:"Klee One","Zen Maru Gothic",cursive}
-*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font:500 15px/1.45 var(--sans);min-height:100svh}
+:root{--ink:#2a3a33;--cream:#f8eed7;--paper:#fff8e8;--acc:#d97b66;--night:#1f2d28;--sans:"Fraunces",Georgia,serif;--hand:"Fraunces",Georgia,serif;--elegant:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}body{font-variation-settings:"SOFT" 100,"WONK" 1}
+.kick,.top h2 small{font-family:var(--elegant);font-weight:600;letter-spacing:.36em}
+.hero h1,.cast h1{font-style:italic;font-weight:900;letter-spacing:-.015em;text-shadow:3px 3px 0 #c9533f,6px 6px 0 #5a2a22,0 10px 34px #0008;transform:rotate(-2deg)}
+.hero h1::before{content:"✿ ❦ ✿";display:block;font:400 .2em var(--sans);letter-spacing:.6em;color:#ffd9a0;text-shadow:none;margin-bottom:8px}
+.hero h1 em,.card small,.say,.zz{font-style:italic;font-weight:500}
+.hero h1 em{text-shadow:none}
+.card b,.btn,.opt,.chip,.rnav,.rm,.pill{font-variation-settings:"SOFT" 100,"WONK" 1}
+.say{font-size:17px}body{margin:0;background:var(--night);color:var(--ink);font:500 15px/1.45 var(--sans);min-height:100svh}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display:block}h1,h2,p{margin:0}[hidden]{display:none!important}
 .screen{min-height:100svh;position:relative;animation:in .6s both}@keyframes in{from{opacity:0}}
@@ -44,7 +51,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display
 .doll.sleep{height:auto;width:34%;transform:translate(-50%,-50%)}.doll.sleep img{width:100%;height:auto;animation:none}
 .doll.loo{opacity:0;pointer-events:none}
 .doll.bath{height:auto;width:30%;transform:translate(-50%,-50%)}.doll.bath img{width:100%;height:auto}
-.doll.sit img,.doll.eat img{scale:-1 1} /* sitting art faces right: remove this line to flip back */
+.doll.sit img{scale:-1 1} /* plain sitting art is flipped to face right: remove this line to flip back (eating art is drawn facing right already) */
 @keyframes bob{50%{transform:translateY(-1.2%) rotate(.8deg)}}
 .fx{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#d8f2f0aa 60%,#fff6);border:1px solid #fffa;animation:fl 3s ease-in-out infinite;animation-delay:var(--d)}
@@ -112,8 +119,8 @@ const N=h=>"https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eq
 const EXT=I("49a548b2-214b-4d4f-8d8e-94142e235b75");
 // fits: [name, standing, sitting]   sleep: lying pose (pajamas)
 const CAST={
- L:{name:"Luna",tag:"the daydreamer",acc:"#d97b66",sleep:N("hf_20261220_165043_9c1b1329-23ce-4240-b767-f5ba73301122"),bath:N("hf_20261220_165129_445e987a-32e5-4965-ae33-134d4a2ac8ba"),fits:[["Pinafore dress",I("5ecf4892-d39a-43d6-9093-99be033fde28"),N("hf_20261220_162855_4e2c7ef7-7ada-448a-832e-8930c9402ad6")],["Cozy pajamas",I("11f29720-022c-4baf-bf4a-48f6bd22fbcf"),N("hf_20261220_162946_bb460807-7ae1-4f83-8085-dcf107b9f13f")],["Tee & jeans",I("adcbba16-2859-437d-bec8-a5d1e6b51c97"),N("hf_20261220_162815_b7832389-9ef4-4beb-8c2f-8bf8182b6132")]]},
- K:{name:"Kai",tag:"the night owl",acc:"#4f8a80",sleep:N("hf_20261220_165044_a6ffa88d-5575-4b0f-b95b-3089bc39d8ab"),bath:N("hf_20261220_165132_c20d110c-7e4a-4310-8d9e-b07a9e66ef37"),fits:[["Tee & denim",I("b0ba7bae-0e38-4a3a-baff-e162147bf393"),N("hf_20261220_162856_9b38e754-b001-406e-a09c-8e2976960a62")],["Pajamas",I("6c264020-e788-437d-b969-470552703409"),N("hf_20261220_162947_6faf906b-f6f6-46ca-a3a6-c6c5a3e37339")],["Dressed up",I("f9c5bd32-acd0-4cb6-bc36-ea2497917323"),N("hf_20261220_163033_861088b2-9d86-439a-ace1-917dd2ad8060")]]}};
+ L:{name:"Luna",tag:"the daydreamer",acc:"#d97b66",sleep:N("hf_20261220_165043_9c1b1329-23ce-4240-b767-f5ba73301122"),bath:N("hf_20261220_165129_445e987a-32e5-4965-ae33-134d4a2ac8ba"),eat:{ramen:N("hf_20261221_011454_950dc80b-1539-4b5d-9253-8f0f883fd023"),chicken:N("hf_20261221_011454_662d0dc7-00ad-4e42-a2a0-069da70c2c93"),cake:N("hf_20261221_011536_2c2ca6b8-38ac-4838-b3fe-c83184e47954"),popcorn:N("hf_20261221_011536_ff4cba8b-d237-4382-92bf-cf2eaa00f4c4")},fits:[["Pinafore dress",I("5ecf4892-d39a-43d6-9093-99be033fde28"),N("hf_20261220_162855_4e2c7ef7-7ada-448a-832e-8930c9402ad6")],["Cozy pajamas",I("11f29720-022c-4baf-bf4a-48f6bd22fbcf"),N("hf_20261220_162946_bb460807-7ae1-4f83-8085-dcf107b9f13f")],["Tee & jeans",I("adcbba16-2859-437d-bec8-a5d1e6b51c97"),N("hf_20261220_162815_b7832389-9ef4-4beb-8c2f-8bf8182b6132")]]},
+ K:{name:"Kai",tag:"the night owl",acc:"#4f8a80",sleep:N("hf_20261220_165044_a6ffa88d-5575-4b0f-b95b-3089bc39d8ab"),bath:N("hf_20261220_165132_c20d110c-7e4a-4310-8d9e-b07a9e66ef37"),eat:{ramen:N("hf_20261221_011611_b40fd5f5-b57a-47d7-aca2-4d319aba525a"),chicken:N("hf_20261221_011610_ae511f0e-7e36-4f99-a9a1-0c5d67c63bde"),cake:N("hf_20261221_011647_01ee1083-8f9c-4a76-ab42-5fd2b223023e"),popcorn:N("hf_20261221_011646_00962558-89f3-48f0-a928-77fec791bb72")},fits:[["Tee & denim",I("b0ba7bae-0e38-4a3a-baff-e162147bf393"),N("hf_20261220_162856_9b38e754-b001-406e-a09c-8e2976960a62")],["Pajamas",I("6c264020-e788-437d-b969-470552703409"),N("hf_20261220_162947_6faf906b-f6f6-46ca-a3a6-c6c5a3e37339")],["Dressed up",I("f9c5bd32-acd0-4cb6-bc36-ea2497917323"),N("hf_20261220_163033_861088b2-9d86-439a-ace1-917dd2ad8060")]]}};
 // zone: [id,label,x,y,w,h (% of stage), anchorX, anchorY, pose]   anchor = feet for sit, centre for sleep
 const ROOMS=[
  {n:"Living room",ic:"🛋️",img:I("4d4cbb13-b9f6-4785-a27b-d9651180e4c9"),tvs:[N("hf_20261220_164919_4bb7227d-cc09-4a13-ab11-632c328cf187"),N("hf_20261220_164918_b453c586-3c76-4520-bd0b-c154716bb6ef"),N("hf_20261220_165000_0b583e1e-eead-4761-98e2-534955bba168"),N("hf_20261220_165002_b7bb784a-7c54-4879-92dc-100cf1bcbfa8")],t:"Big window, soft light, nowhere to be.",z:[["sofa","Sit on the sofa",6,44,44,34,28,80,"sit"],["tv","Change channel",70,36,18,26]]},
@@ -127,9 +134,9 @@ ROOMS.flatMap(r=>[r.img,r.open,...(r.tvs||[])]).filter(Boolean).forEach(u=>{new 
 const app=$("#app"),book=$("#book"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 // ---- the new poses come with a white backdrop: cut it out in the browser (falls back to multiply-blend if the image host blocks pixel access)
-const NEW=new Set();Object.values(CAST).forEach(c=>{NEW.add(c.sleep);NEW.add(c.bath);c.fits.forEach(f=>NEW.add(f[2]))});
+const NEW=new Set();Object.values(CAST).forEach(c=>{NEW.add(c.sleep);NEW.add(c.bath);Object.values(c.eat).forEach(u=>NEW.add(u));c.fits.forEach(f=>NEW.add(f[2]))});
 NEW.add(CHAIR);FOODS.forEach(f=>NEW.add(f[2]));
-const READY={},sp=u=>typeof READY[u]==="string"?READY[u]:u,raw=u=>NEW.has(u)&&typeof READY[u]!=="string";
+const READY={},ok=u=>typeof READY[u]==="string"&&READY[u].startsWith("data:"),sp=u=>ok(u)?READY[u]:u,raw=u=>NEW.has(u)&&!ok(u);
 function cut(u){return new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";im.onerror=()=>res(null);im.onload=()=>{try{
  const k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);
@@ -161,7 +168,7 @@ function cast(){app.innerHTML=`<section class="screen cast" style="--bg:url(${EX
 function label(z){return z[0]==="tv"?`TV: ${CH[S.tv]} →`:z[0]==="fridge"?(S.sheet==="fridge"?"Close fridge":z[1]):z[0]==="closet"?(S.sheet==="closet"?"Close wardrobe":z[1]):z[1]}
 function house(){
  const r=ROOMS[S.room],c=CAST[S.who],f=c.fits[S.fit],p=S.pose,[x,y]=S.pos,sh=S.sheet,dOpen=!!sh&&sh===r.ok,alt=r.open&&(dOpen||S.anim==="close");
- const img=p==="sleep"?c.sleep:p==="bath"?c.bath:(p==="sit"||p==="eat")?f[2]:f[1],rw=raw(img);
+ const img=p==="sleep"?c.sleep:p==="bath"?c.bath:p==="eat"&&c.eat[S.food]?c.eat[S.food]:(p==="sit"||p==="eat")?f[2]:f[1],rw=raw(img);
  const foam=[...Array(9)].map((_,i)=>`<i class="foam" style="left:${7+i*3.9}%;top:${76+(i%2)*4}%;width:${8+(i%3)*1.5}%;--d:${(i%6)*.25}s"></i>`).join("")+[...Array(6)].map((_,i)=>`<i class="bub" style="left:${8+i*6}%;top:${44+i*3%10}%;width:${10+i%3*5}px;height:${10+i%3*5}px;--d:${i*.3}s"></i>`).join("");
  const mist=[...Array(10)].map((_,i)=>`<i class="mist" style="left:${72+i*7%18}%;top:${42+i*17%34}%;width:${18+i%3*4}%;--d:${i*.3}s"></i>`).join("");
  const fx=p==="bath"?foam:p==="loo"?mist:
@@ -174,7 +181,6 @@ function house(){
  ${alt?`<img class="bg alt" src="${r.open}" alt="">`:""}${alt&&r.ok==="fridge"?'<div class="glow"></div>':""}
  ${r.z.map(z=>`<button class="hot${p==="stand"&&!sh?" go":""}" style="--x:${z[2]}%;--y:${z[3]}%;--w:${z[4]}%;--h:${z[5]}%" data-z="${z[0]}" aria-label="${label(z)}" title="${label(z)}"></button>`).join("")}
  ${S.room===2&&(p==="sit"||p==="eat")?`<img class="chair${raw(CHAIR)?" raw":""}" src="${sp(CHAIR)}" alt="" style="left:${x-2}%;top:${y+2}%">`:""}
- ${S.room===2&&S.food?(u=>`<img class="meal${raw(u)?" raw":""}" src="${sp(u)}" alt="">`)(FOODS.find(f=>f[0]===S.food)[2]):""}
  <button class="rnav l" data-room="${(S.room+3)%4}">‹ ${ROOMS[(S.room+3)%4].ic} ${ROOMS[(S.room+3)%4].n}</button><button class="rnav r" data-room="${(S.room+1)%4}">${ROOMS[(S.room+1)%4].ic} ${ROOMS[(S.room+1)%4].n} ›</button>
  <button class="doll ${p}${rw?" raw":""}" id="doll" style="left:${x}%;top:${y}%" aria-label="${c.name}. Drag to move, or tap a spot in the room."><img src="${sp(img)}" alt="" draggable="false"></button>
  <div class="night${p==="sleep"?" on":""}"></div>${th}<div class="fx" aria-hidden="true">${fx}</div></div>
