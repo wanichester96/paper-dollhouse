@@ -1,13 +1,16 @@
 <!doctype html>
 <html lang="en">
+ 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f2d28">
 <title>Paper House</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amarante&family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+ 
 <style>
+ 
 :root{--ink:#2a3a33;--cream:#f8eed7;--paper:#fff8e8;--acc:#d97b66;--night:#1f2d28;--sans:"Fraunces",Georgia,serif;--hand:"Fraunces",Georgia,serif;--elegant:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box}body{font-variation-settings:"SOFT" 100,"WONK" 1}
 .kick,.top h2 small{font-family:var(--elegant);font-weight:600;letter-spacing:.36em}
@@ -107,26 +110,68 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}img{display
 .cb{transform:rotateY(180deg);border-radius:8px 0 0 8px;background:linear-gradient(270deg,#d8c28f,var(--paper) 10%),repeating-linear-gradient(#0000 0 26px,#a9884d26 26px 27px)}
 @media(max-width:560px){.rnav{top:auto;bottom:3%;font-size:12px;padding:6px 10px}.thought{width:68%;padding:10px 8px}.thought.tl{left:27%}.thought.tr{left:4%}.opt{min-width:52px;padding:4px 6px;font-size:11px}.opt img{height:52px}.cards{gap:8px}.card img{height:42svh}.top h2{font-size:17px}.doll{height:58%}.doll.sit,.doll.eat{height:44%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---- storybook theme ---- */
+:root{--sans:"Alegreya",Georgia,serif;--hand:"Alegreya",Georgia,serif;--title:"Amarante",Georgia,serif;--gold:#cfaa62;--cream:#f3e6c4;--paper:#f8edcf;--night:#14302c;--cw:min(86vw,430px,58svh)}
+body{font-size:16px;background:radial-gradient(1.5px 1.5px at 20% 30%,#f6dc9a99 50%,#0000 52%) 0 0/190px 170px,radial-gradient(1px 1px at 70% 80%,#f6dc9a77 50%,#0000 52%) 0 0/130px 150px,var(--night)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.title{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+.title p{color:var(--cream);font:italic 500 18px var(--hand);max-width:32ch}
+.cover{display:block;position:relative;width:var(--cw);aspect-ratio:900/1203;padding:0;border-radius:6px 16px 16px 6px;box-shadow:-9px 0 0 #4a2a22,-9px 14px 40px #000a,0 0 0 2px var(--gold);transition:transform .25s}
+.cover:hover{transform:translateY(-4px)}
+.cover,.cf{container-type:inline-size}
+.cover img,.cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.ttl{position:absolute;left:10%;right:10%;top:5%;height:17.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ttl b{font:400 13cqw/1 var(--title);color:#fbe4a6;text-shadow:0 .05em 0 #7a3b25,0 .1em .2em #0009;white-space:nowrap}
+.ttl i{font:italic 500 4.8cqw var(--hand);color:#fff6dc;margin-top:1.4cqw;text-shadow:0 1px 4px #000a}
+.cf{background:#14302c;box-shadow:0 0 0 2px var(--gold);display:block}
+.bk{width:calc(var(--cw)*2)}
+.bk,.cv{animation-duration:2.6s}#book:not(.f){animation-duration:2.6s}
+@keyframes bkbg{0%,52%{opacity:1;background:var(--night)}66%,84%{opacity:1;background:var(--paper)}100%{opacity:0;background:var(--paper)}}
+@keyframes bkcam{0%{transform:translateX(-25%) rotateX(0) scale(1)}18%{transform:translateX(-25%) rotateX(12deg) scale(1)}45%{transform:translateX(0) rotateX(10deg) scale(1)}100%{transform:translateX(-135%) rotateX(0) scale(5.4)}}
+.cast h1,.top h2,.card b,.btn,.rm,.rnav,.opt,.chip,.pill{font-family:var(--title);font-weight:400;letter-spacing:.02em}
+.cast h1{font-style:normal;transform:none;font-size:clamp(38px,8vw,68px);color:#fbe4a6;text-shadow:0 3px 0 #7a3b25,0 8px 24px #0008}
+.cast .sub{font-style:italic;font-size:18px}
+.btn{font-size:20px;border:2px solid #fbe4a6;box-shadow:0 0 0 3px var(--acc),0 8px 22px #0006}.btn:disabled{border-color:#fff4;box-shadow:none}
+.card{border:2px solid var(--gold);border-radius:999px 999px 18px 18px;outline:1px solid #cfaa6288;outline-offset:-8px;padding-top:28px}
+.card[aria-pressed=true]{border-color:#fbe4a6;box-shadow:0 0 0 4px var(--c),0 0 30px var(--c)}
+.card b{font-size:30px}.card small{font-size:16px}
+.top h2{font-size:24px;color:#fbe4a6}.top h2 small{font:italic 500 14px var(--hand);letter-spacing:0;text-transform:none;color:var(--cream)}
+.stage{border-radius:14px;box-shadow:0 0 0 3px var(--gold),0 0 0 7px var(--night),0 0 0 8px var(--gold),0 20px 60px #0009}
+.hud{margin-top:18px}
+.rm,.pill{border:1px solid var(--gold);background:#ffffff0d;color:var(--cream);border-radius:999px}
+.rm[aria-current=page]{border-color:#fbe4a6}
+.say{font:italic 500 18px var(--hand);border-radius:8px;background:var(--paper);outline:1px solid var(--gold);outline-offset:-5px;padding:13px 18px;box-shadow:0 4px 0 #0004}
+.chip,.rnav{background:var(--paper);border:1.5px solid var(--gold)}.chip[aria-pressed=true],.chip:hover,.rnav:hover{background:var(--acc);color:#fff}
+.thought{border:2px solid var(--gold);background:#fffaf0}.sheet{border-color:var(--gold)}
+.doll.eat.flip img{scale:-1 1}
+@media(max-width:560px){.top h2{font-size:20px}.rnav{font-size:13px}.card{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <div id="book" hidden></div>
 <script>
+ 
 (()=>{
 const U="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/",I=id=>U+id+".webp",$=q=>document.querySelector(q);
 const N=h=>"https://d8j0ntlcm91z4.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/"+h+".png"; // new poses + open-door rooms
 const EXT=I("49a548b2-214b-4d4f-8d8e-94142e235b75");
 // fits: [name, standing, sitting]   sleep: lying pose (pajamas)
 const CAST={
- L:{name:"Luna",tag:"the daydreamer",acc:"#d97b66",sleep:N("hf_20261220_165043_9c1b1329-23ce-4240-b767-f5ba73301122"),bath:N("hf_20261220_165129_445e987a-32e5-4965-ae33-134d4a2ac8ba"),eat:{ramen:N("hf_20261221_011454_950dc80b-1539-4b5d-9253-8f0f883fd023"),chicken:N("hf_20261221_011454_662d0dc7-00ad-4e42-a2a0-069da70c2c93"),cake:N("hf_20261221_011536_2c2ca6b8-38ac-4838-b3fe-c83184e47954"),popcorn:N("hf_20261221_011536_ff4cba8b-d237-4382-92bf-cf2eaa00f4c4")},fits:[["Pinafore dress",I("5ecf4892-d39a-43d6-9093-99be033fde28"),N("hf_20261220_162855_4e2c7ef7-7ada-448a-832e-8930c9402ad6")],["Cozy pajamas",I("11f29720-022c-4baf-bf4a-48f6bd22fbcf"),N("hf_20261220_162946_bb460807-7ae1-4f83-8085-dcf107b9f13f")],["Tee & jeans",I("adcbba16-2859-437d-bec8-a5d1e6b51c97"),N("hf_20261220_162815_b7832389-9ef4-4beb-8c2f-8bf8182b6132")]]},
- K:{name:"Kai",tag:"the night owl",acc:"#4f8a80",sleep:N("hf_20261220_165044_a6ffa88d-5575-4b0f-b95b-3089bc39d8ab"),bath:N("hf_20261220_165132_c20d110c-7e4a-4310-8d9e-b07a9e66ef37"),eat:{ramen:N("hf_20261221_011611_b40fd5f5-b57a-47d7-aca2-4d319aba525a"),chicken:N("hf_20261221_011610_ae511f0e-7e36-4f99-a9a1-0c5d67c63bde"),cake:N("hf_20261221_011647_01ee1083-8f9c-4a76-ab42-5fd2b223023e"),popcorn:N("hf_20261221_011646_00962558-89f3-48f0-a928-77fec791bb72")},fits:[["Tee & denim",I("b0ba7bae-0e38-4a3a-baff-e162147bf393"),N("hf_20261220_162856_9b38e754-b001-406e-a09c-8e2976960a62")],["Pajamas",I("6c264020-e788-437d-b969-470552703409"),N("hf_20261220_162947_6faf906b-f6f6-46ca-a3a6-c6c5a3e37339")],["Dressed up",I("f9c5bd32-acd0-4cb6-bc36-ea2497917323"),N("hf_20261220_163033_861088b2-9d86-439a-ace1-917dd2ad8060")]]}};
+ L:{name:"Luna",tag:"the daydreamer",acc:"#d97b66",sleep:N("hf_20261220_165043_9c1b1329-23ce-4240-b767-f5ba73301122"),bath:N("hf_20261220_165129_445e987a-32e5-4965-ae33-134d4a2ac8ba"),eat:[{ramen:N("hf_20261221_011454_950dc80b-1539-4b5d-9253-8f0f883fd023"),chicken:N("hf_20261221_011454_662d0dc7-00ad-4e42-a2a0-069da70c2c93"),cake:N("hf_20261221_011536_2c2ca6b8-38ac-4838-b3fe-c83184e47954"),popcorn:N("hf_20261221_011536_ff4cba8b-d237-4382-92bf-cf2eaa00f4c4")},{ramen:N("hf_20261221_014905_ef767eb8-4967-4abf-8651-9d57d1e6d7a4"),chicken:N("hf_20261221_014948_9e682efa-d5f0-42c3-aec3-8f510cf36491"),cake:N("hf_20261221_014946_0be4dd28-a5ee-438f-8eb7-07fdc9e63d87"),popcorn:N("hf_20261221_015021_000e261a-4133-40c1-b07a-3e42d11f1430")},{ramen:N("hf_20261221_015020_92425cb4-d657-4aff-a5ff-dcfc12871999"),chicken:N("hf_20261221_015058_1b829332-c261-4b6c-81f8-72c39e5a75fb"),cake:N("hf_20261221_015058_fab1c88d-f3ea-4df8-ba68-c25921ef8a06"),popcorn:N("hf_20261221_015141_257358ca-c70e-403f-9cfd-a78c13db3f87")}],fits:[["Pinafore dress",I("5ecf4892-d39a-43d6-9093-99be033fde28"),N("hf_20261220_162855_4e2c7ef7-7ada-448a-832e-8930c9402ad6")],["Cozy pajamas",I("11f29720-022c-4baf-bf4a-48f6bd22fbcf"),N("hf_20261220_162946_bb460807-7ae1-4f83-8085-dcf107b9f13f")],["Tee & jeans",I("adcbba16-2859-437d-bec8-a5d1e6b51c97"),N("hf_20261220_162815_b7832389-9ef4-4beb-8c2f-8bf8182b6132")]]},
+ K:{name:"Kai",tag:"the night owl",acc:"#4f8a80",sleep:N("hf_20261220_165044_a6ffa88d-5575-4b0f-b95b-3089bc39d8ab"),bath:N("hf_20261220_165132_c20d110c-7e4a-4310-8d9e-b07a9e66ef37"),eat:[{ramen:N("hf_20261221_011611_b40fd5f5-b57a-47d7-aca2-4d319aba525a"),chicken:N("hf_20261221_011610_ae511f0e-7e36-4f99-a9a1-0c5d67c63bde"),cake:N("hf_20261221_011647_01ee1083-8f9c-4a76-ab42-5fd2b223023e"),popcorn:N("hf_20261221_011646_00962558-89f3-48f0-a928-77fec791bb72")},{ramen:N("hf_20261221_015141_e3203456-59da-4331-9a18-2f69822ddbce"),chicken:N("hf_20261221_015233_d7b65ea0-3cfe-47da-963a-2558ab8d929c"),cake:N("hf_20261221_015232_5d9b771c-cb9b-4620-a541-f12f787270d2"),popcorn:N("hf_20261221_015310_9a05fcd0-d8bf-4b18-946a-d0c182faea6a")},{ramen:N("hf_20261221_015310_f1a419c7-7e5a-4bbd-b97a-45b8619710d1"),chicken:N("hf_20261221_015351_67fdf47c-4f7f-4bc7-9dba-ae2f45b2c530"),cake:N("hf_20261221_015351_a95df668-f1ba-4ec4-a4d6-f9ed8c318586"),popcorn:N("hf_20261221_015424_c0112ac9-6e36-4d5e-bd0f-158c9365492d")}],fits:[["Tee & denim",I("b0ba7bae-0e38-4a3a-baff-e162147bf393"),N("hf_20261220_162856_9b38e754-b001-406e-a09c-8e2976960a62")],["Pajamas",I("6c264020-e788-437d-b969-470552703409"),N("hf_20261220_162947_6faf906b-f6f6-46ca-a3a6-c6c5a3e37339")],["Dressed up",I("f9c5bd32-acd0-4cb6-bc36-ea2497917323"),N("hf_20261220_163033_861088b2-9d86-439a-ace1-917dd2ad8060")]]}};
 // zone: [id,label,x,y,w,h (% of stage), anchorX, anchorY, pose]   anchor = feet for sit, centre for sleep
 const ROOMS=[
  {n:"Living room",ic:"🛋️",img:I("4d4cbb13-b9f6-4785-a27b-d9651180e4c9"),tvs:[N("hf_20261220_164919_4bb7227d-cc09-4a13-ab11-632c328cf187"),N("hf_20261220_164918_b453c586-3c76-4520-bd0b-c154716bb6ef"),N("hf_20261220_165000_0b583e1e-eead-4761-98e2-534955bba168"),N("hf_20261220_165002_b7bb784a-7c54-4879-92dc-100cf1bcbfa8")],t:"Big window, soft light, nowhere to be.",z:[["sofa","Sit on the sofa",6,44,44,34,28,80,"sit"],["tv","Change channel",70,36,18,26]]},
  {n:"Bathroom",ic:"🛁",img:I("0a3950e7-471d-4536-9c13-c5e811906295"),t:"Hot water, mint tiles, bubbles.",z:[["tub","Bubble bath",1,50,40,40,21,62,"bath"],["sink","Freshen up",52,46,18,40,61,92,"stand"],["loo","Need a minute",70,46,18,40,83,82,"loo"]]},
  {n:"Kitchen",ic:"🍳",img:I("0bc5a190-41c8-4cb8-82d0-0ebf9bc3d372"),open:N("hf_20261220_163123_c5433f4c-5667-44ed-929b-432a816e6321"),ok:"fridge",t:"Raid the fridge, then grab a seat.",z:[["fridge","Open the fridge",3,24,24,56],["table","Sit at the table",58,46,28,36,63,80,"sit"]]},
  {n:"Bedroom",ic:"🛏️",img:I("ef026ffc-54e0-488b-8133-7c4abe750e04"),open:N("hf_20261220_163129_d7eaf614-4f51-42a8-ab6c-5dc4d9136ba2"),ok:"closet",t:"Fairy lights, patchwork quilt, wardrobe full of options.",z:[["bed","Go to bed",10,48,42,42,31,60,"sleep"],["closet","Open the wardrobe",73,26,17,50]]}];
+// eating art drawn facing left (gets flipped to face right, like the sitting art)
+const LEFT=new Set([...Object.values(CAST.L.eat[2]),CAST.K.eat[2].popcorn]);
+const COVER="https://d2ol7oe51mr4n9.cloudfront.net/user_3NhToTfLSsdV0wcH5ftIoeP9eqS/aedceb5a-e905-492d-9c35-50c1922ec815.jpg";new Image().src=COVER;
+const coverArt=()=>`<img src="${COVER}" alt="Luna and Kai in front of a glowing paper house"><span class="ttl"><b>Paper House</b><i>a little place of your own</i></span>`;
 const CHAIR=N("hf_20261221_003316_a4f5a971-9a7e-4ed2-bc82-22d348712b3e");
 const FOODS=[["ramen","Ramen",N("hf_20261221_003316_31242dbd-4fde-48a1-9076-34129da7bd81")],["chicken","Chicken meal",N("hf_20261221_003409_f45cbb71-c88b-4b1d-8d23-c865f67bc72d")],["cake","Cake",N("hf_20261221_003402_4cb666e9-96fe-4969-a499-042fa3b27e9f")],["popcorn","Popcorn",N("hf_20261221_003444_1c7f6c32-f30e-405d-8cde-ac10e6612386")]],CH=["Off","Cartoon","Action","Princess","News"];
 const S={scr:"splash",who:null,fit:0,room:0,pos:[50,94],pose:"stand",food:null,tv:0,sheet:null,fb:"",tm:null,anim:null};
@@ -134,7 +179,7 @@ ROOMS.flatMap(r=>[r.img,r.open,...(r.tvs||[])]).filter(Boolean).forEach(u=>{new 
 const app=$("#app"),book=$("#book"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 // ---- the new poses come with a white backdrop: cut it out in the browser (falls back to multiply-blend if the image host blocks pixel access)
-const NEW=new Set();Object.values(CAST).forEach(c=>{NEW.add(c.sleep);NEW.add(c.bath);Object.values(c.eat).forEach(u=>NEW.add(u));c.fits.forEach(f=>NEW.add(f[2]))});
+const NEW=new Set();Object.values(CAST).forEach(c=>{NEW.add(c.sleep);NEW.add(c.bath);c.eat.flatMap(Object.values).forEach(u=>NEW.add(u));c.fits.forEach(f=>NEW.add(f[2]))});
 NEW.add(CHAIR);FOODS.forEach(f=>NEW.add(f[2]));
 const READY={},ok=u=>typeof READY[u]==="string"&&READY[u].startsWith("data:"),sp=u=>ok(u)?READY[u]:u,raw=u=>NEW.has(u)&&!ok(u);
 function cut(u){return new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";im.onerror=()=>res(null);im.onload=()=>{try{
@@ -151,24 +196,26 @@ function cut(u){return new Promise(res=>{const im=new Image();im.crossOrigin="an
  if(x1<x0)return res(null);x.putImageData(d,0,0);
  const cw=x1-x0+1,ch=y1-y0+1,o=document.createElement("canvas");o.width=cw;o.height=ch;o.getContext("2d").drawImage(c,x0,y0,cw,ch,0,0,cw,ch);res(o.toDataURL("image/png"))
  }catch(e){res(null)}};im.src=u})}
-NEW.forEach(u=>cut(u).then(r=>{READY[u]=r||"x";if(r&&S.scr==="house"&&!dr)house()}));
+const need=u=>{if(u in READY)return;READY[u]="";cut(u).then(r=>{READY[u]=r||"x";if(r&&S.scr==="house"&&!dr)house()})};
+const EATS=new Set(Object.values(CAST).flatMap(c=>c.eat.flatMap(Object.values)));[...NEW].filter(u=>!EATS.has(u)).forEach(need);
 
 // ---- transition: a book opens, the camera dives into one page, the page becomes the next screen
 function turn(fn){
  if(RM){fn();return}
  const first=!S.opened;S.opened=true; // book opens only once, at the very start; every later change just fades through paper
  book.className=first?"":"f";
- book.innerHTML=first?'<div class="bk"><div class="pgR"></div><div class="cv"><div class="cf">Paper House</div><div class="cb"></div></div></div>':"";
- book.hidden=false;setTimeout(fn,first?1400:420);setTimeout(()=>book.hidden=true,first?2050:870)}
+ book.innerHTML=first?'<div class="bk"><div class="pgR"></div><div class="cv"><div class="cf">'+coverArt()+'</div><div class="cb"></div></div></div>':"";
+ book.hidden=false;setTimeout(fn,first?1820:420);setTimeout(()=>book.hidden=true,first?2650:870)}
 function show(){document.documentElement.style.setProperty("--acc",S.who?CAST[S.who].acc:"#d97b66");({splash,cast,house})[S.scr]()}
-function splash(){app.innerHTML=`<section class="screen hero" style="--bg:url(${EXT})"><div class="kick">after school · golden hour</div><h1>Paper House<em>a little place of your own</em></h1><p>Pick your person, move in, and make the cottage yours.</p><button class="btn" data-a="cast">Let’s go <span aria-hidden="true">→</span></button></section>`;$("[data-a]").focus({preventScroll:true})}
-function cast(){app.innerHTML=`<section class="screen cast" style="--bg:url(${EXT})"><div class="kick">step one</div><h1>Who’s moving in?</h1><p class="sub">Pick your main character.</p>
+function splash(){app.innerHTML=`<section class="screen title"><h1 class="sr">Paper House</h1><button class="cover" data-a="cast" aria-label="Open the book">${coverArt()}</button><p>Pick your person, move in, and make the cottage yours.</p><button class="btn" data-a="cast">Open the book</button></section>`;$(".btn").focus({preventScroll:true})}
+function cast(){app.innerHTML=`<section class="screen cast" style="--bg:url(${EXT})"><h1>Who’s moving in?</h1><p class="sub">Pick your main character.</p>
 <div class="cards">${Object.entries(CAST).map(([k,c])=>`<button class="card" style="--c:${c.acc}" data-who="${k}" aria-pressed="${S.who===k}"><img src="${c.fits[0][1]}" alt="${c.name}, anime character"><b>${c.name}</b><small>${c.tag}</small></button>`).join("")}</div>
 <button class="btn" data-a="enter" ${S.who?"":"disabled"}>${S.who?`Enter with ${CAST[S.who].name}`:"Choose someone"} <span aria-hidden="true">→</span></button></section>`}
 function label(z){return z[0]==="tv"?`TV: ${CH[S.tv]} →`:z[0]==="fridge"?(S.sheet==="fridge"?"Close fridge":z[1]):z[0]==="closet"?(S.sheet==="closet"?"Close wardrobe":z[1]):z[1]}
 function house(){
  const r=ROOMS[S.room],c=CAST[S.who],f=c.fits[S.fit],p=S.pose,[x,y]=S.pos,sh=S.sheet,dOpen=!!sh&&sh===r.ok,alt=r.open&&(dOpen||S.anim==="close");
- const img=p==="sleep"?c.sleep:p==="bath"?c.bath:p==="eat"&&c.eat[S.food]?c.eat[S.food]:(p==="sit"||p==="eat")?f[2]:f[1],rw=raw(img);
+ const img=p==="sleep"?c.sleep:p==="bath"?c.bath:p==="eat"&&S.food?c.eat[S.fit][S.food]:(p==="sit"||p==="eat")?f[2]:f[1],rw=raw(img);
+ Object.values(c.eat[S.fit]).forEach(need);
  const foam=[...Array(9)].map((_,i)=>`<i class="foam" style="left:${7+i*3.9}%;top:${76+(i%2)*4}%;width:${8+(i%3)*1.5}%;--d:${(i%6)*.25}s"></i>`).join("")+[...Array(6)].map((_,i)=>`<i class="bub" style="left:${8+i*6}%;top:${44+i*3%10}%;width:${10+i%3*5}px;height:${10+i%3*5}px;--d:${i*.3}s"></i>`).join("");
  const mist=[...Array(10)].map((_,i)=>`<i class="mist" style="left:${72+i*7%18}%;top:${42+i*17%34}%;width:${18+i%3*4}%;--d:${i*.3}s"></i>`).join("");
  const fx=p==="bath"?foam:p==="loo"?mist:
@@ -182,7 +229,7 @@ function house(){
  ${r.z.map(z=>`<button class="hot${p==="stand"&&!sh?" go":""}" style="--x:${z[2]}%;--y:${z[3]}%;--w:${z[4]}%;--h:${z[5]}%" data-z="${z[0]}" aria-label="${label(z)}" title="${label(z)}"></button>`).join("")}
  ${S.room===2&&(p==="sit"||p==="eat")?`<img class="chair${raw(CHAIR)?" raw":""}" src="${sp(CHAIR)}" alt="" style="left:${x-2}%;top:${y+2}%">`:""}
  <button class="rnav l" data-room="${(S.room+3)%4}">‹ ${ROOMS[(S.room+3)%4].ic} ${ROOMS[(S.room+3)%4].n}</button><button class="rnav r" data-room="${(S.room+1)%4}">${ROOMS[(S.room+1)%4].ic} ${ROOMS[(S.room+1)%4].n} ›</button>
- <button class="doll ${p}${rw?" raw":""}" id="doll" style="left:${x}%;top:${y}%" aria-label="${c.name}. Drag to move, or tap a spot in the room."><img src="${sp(img)}" alt="" draggable="false"></button>
+ <button class="doll ${p}${rw?" raw":""}${LEFT.has(img)?" flip":""}" id="doll" style="left:${x}%;top:${y}%" aria-label="${c.name}. Drag to move, or tap a spot in the room."><img src="${sp(img)}" alt="" draggable="false"></button>
  <div class="night${p==="sleep"?" on":""}"></div>${th}<div class="fx" aria-hidden="true">${fx}</div></div>
  <div class="hud"><nav class="rooms" aria-label="Rooms">${ROOMS.map((o,i)=>`<button class="rm" data-room="${i}" ${i===S.room?'aria-current="page"':""}>${o.ic} ${o.n}</button>`).join("")}</nav>
  <p class="say" role="status">${S.fb||`${r.t} ${c.name} is in ${f[0].toLowerCase()}.`}</p>
@@ -213,7 +260,7 @@ let dr=null;const cl=(n,a,b)=>Math.max(a,Math.min(b,n));
 app.addEventListener("pointerdown",e=>{const d=e.target.closest("#doll");if(!d||e.button)return;dr={d,st:$("#stage").getBoundingClientRect(),id:e.pointerId,x:e.clientX,y:e.clientY};d.setPointerCapture(e.pointerId)});
 app.addEventListener("pointermove",e=>{if(!dr||dr.id!==e.pointerId)return;if(!dr.p&&Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<8)return;
  const px=(e.clientX-dr.st.left)/dr.st.width*100,py=(e.clientY-dr.st.top)/dr.st.height*100;
- if(!dr.p){dr.d.querySelector("img").src=CAST[S.who].fits[S.fit][1]}dr.d.classList.remove("sit","bath","loo","sleep","eat","raw");dr.d.classList.add("drag");dr.p=[cl(px,6,94),cl(py+18,62,98)];dr.d.style.left=dr.p[0]+"%";dr.d.style.top=dr.p[1]+"%"});
+ if(!dr.p){dr.d.querySelector("img").src=CAST[S.who].fits[S.fit][1]}dr.d.classList.remove("sit","bath","loo","sleep","eat","raw","flip");dr.d.classList.add("drag");dr.p=[cl(px,6,94),cl(py+18,62,98)];dr.d.style.left=dr.p[0]+"%";dr.d.style.top=dr.p[1]+"%"});
 function up(e){if(!dr||dr.id!==e.pointerId)return;const a=dr;dr=null;if(!a.p)return;const px=(e.clientX-a.st.left)/a.st.width*100,py=(e.clientY-a.st.top)/a.st.height*100;
  const z=ROOMS[S.room].z.find(q=>q[8]&&px>=q[2]&&px<=q[2]+q[4]&&py>=q[3]&&py<=q[3]+q[5]);clearTimeout(S.tm);
  if(z)return target(z[0]);Object.assign(S,{pose:"stand",pos:a.p,fb:"Hanging out right here."});house()}
